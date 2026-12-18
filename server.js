@@ -45,6 +45,25 @@ app.get('/old-page', (req, res) => {
   res.redirect(301, '/hello');
 });
 
+app.get('/api/courses', (req, res) => {
+  res.json(programmeCourses);
+});
+
+app.get('/api/status', (req, res) => {
+  res.json({
+    status: 'ok',
+    nodeVersion: process.version,
+    uptimeSeconds: Math.round(process.uptime()),
+  });
+});
+
+app.get('/api/headers', (req, res) => {
+  res.json({
+    'user-agent': req.get('User-Agent') || '',
+    accept: req.get('Accept') || '',
+  });
+});
+
 app.listen(port, () => {
   console.log(`Digital Media programme server listening on http://localhost:${port}`);
 });
