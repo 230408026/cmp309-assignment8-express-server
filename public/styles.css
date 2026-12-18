@@ -1,0 +1,90 @@
+:root {
+  font-family: "Trebuchet MS", Tahoma, sans-serif;
+  color: #2b2d42;
+  background: #edf2f4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem 1rem;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero,
+.card {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 1.5rem;
+}
+
+.hero {
+  border-top: 8px solid #ef233c;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.8rem;
+  color: #ef233c;
+  font-weight: bold;
+}
+
+h1 {
+  margin: 0.25rem 0 0.5rem;
+  color: #2b2d42;
+}
+
+h2 {
+  margin-top: 0;
+  color: #8d99ae;
+}
+
+.route-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.55rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  border: 1px solid #8d99ae;
+  background: #f8fafc;
+  color: #2b2d42;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #edf2f4;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+pre {
+  margin: 0;
+  padding: 1rem;
+  min-height: 190px;
+  max-height: 400px;
+  overflow: auto;
+  border-radius: 10px;
+  background: #2b2d42;
+  color: #edf2f4;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
