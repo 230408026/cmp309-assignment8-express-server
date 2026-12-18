@@ -1,0 +1,38 @@
+import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const currentFile = fileURLToPath(import.meta.url);
+const baseFolder = path.dirname(currentFile);
+
+const app = express();
+const port = Number(process.env.PORT) || 3000;
+const owner = process.env.OWNER_NAME || 'Taylan Emre Timur';
+
+const programmeCourses = [
+  { id: 101, title: 'Introduction to Digital Media', credits: 3 },
+  { id: 102, title: 'Visual Storytelling', credits: 3 },
+  { id: 103, title: 'Audio and Video Production', credits: 4 },
+  { id: 104, title: 'Interactive Media Design', credits: 4 },
+  { id: 105, title: 'Media Ethics and Law', credits: 2 },
+];
+
+let servedRequests = 0;
+
+const logRequest = (req, res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.originalUrl}`);
+  next();
+};
+
+const countRequest = (req, res, next) => {
+  servedRequests += 1;
+  next();
+};
+
+app.use(logRequest);
+app.use(countRequest);
+app.use(express.static(path.join(baseFolder, 'public')));
+
+app.listen(port, () => {
+  console.log(`Digital Media programme server listening on http://localhost:${port}`);
+});
