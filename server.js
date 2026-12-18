@@ -33,6 +33,18 @@ app.use(logRequest);
 app.use(countRequest);
 app.use(express.static(path.join(baseFolder, 'public')));
 
+app.get('/hello', (req, res) => {
+  res.type('text/plain').send(`Hello from ${owner}'s server`);
+});
+
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain').send('User-agent: *\nDisallow: /api\nCrawl-delay: 1\n');
+});
+
+app.get('/old-page', (req, res) => {
+  res.redirect(301, '/hello');
+});
+
 app.listen(port, () => {
   console.log(`Digital Media programme server listening on http://localhost:${port}`);
 });
