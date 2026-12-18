@@ -1,0 +1,15 @@
+{
+  "name": "cmp309-assignment8-taylan-info-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express 5 information server for a fictional Digital Media programme (Taylan Emre Timur)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
