@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Media Programme — Route Tester</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <p class="eyebrow">Fictional Study Programme</p>
+      <h1>Digital Media Programme</h1>
+      <p>
+        Welcome to the Digital Media programme information server. This page is served as a static
+        file by Express, while the buttons below call small API routes that return JSON, text,
+        errors or redirects. Every request is logged and counted by the server middleware.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>Explore routes</h2>
+      <div class="route-buttons">
+        <button type="button" data-url="/api/courses" data-method="GET">Courses</button>
+        <button type="button" data-url="/api/status" data-method="GET">Server status</button>
+        <button type="button" data-url="/api/headers" data-method="GET">Echo headers</button>
+        <button type="button" data-url="/api/subscribe" data-method="POST">Subscribe (POST)</button>
+        <button type="button" data-url="/api/admin" data-method="GET">Admin area</button>
+        <button type="button" data-url="/api/stats" data-method="GET">Request stats</button>
+        <button type="button" data-url="/api/missing-route" data-method="GET">Unknown API path</button>
+        <button type="button" data-url="/hello" data-method="GET">Text greeting</button>
+        <button type="button" data-url="/robots.txt" data-method="GET">robots.txt</button>
+        <button type="button" data-url="/old-page" data-method="GET">Old page redirect</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Response viewer</h2>
+      <pre id="responseBox" aria-live="polite">Pick a route to call it with fetch().</pre>
+    </section>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
